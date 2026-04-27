@@ -1,10 +1,11 @@
+pid /tmp/nginx.pid; # required for running unprivileged nginx
+
 events {}
 # resolve service by name from docker-compose file - backend
 http {
     upstream backend {
-        server backend:8080;
+        server backend:${APP_PORT};
     }
-
     server {
         listen 80;
 
